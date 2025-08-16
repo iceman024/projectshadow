@@ -1,0 +1,102 @@
+```html
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SHADOW ARCHIVE</title>
+    <style>
+        body { 
+            background: #000; 
+            color: #0f0; 
+            font-family: 'Courier New', monospace; 
+            margin: 0; 
+            padding: 20px;
+            overflow: hidden;
+        }
+        .login-box {
+            width: 500px;
+            margin: 15vh auto;
+            border: 1px solid #00ff41;
+            padding: 30px;
+            box-shadow: 0 0 20px #00ff41;
+        }
+        #sat-log {
+            height: 100px;
+            border: 1px solid #003b00;
+            padding: 10px;
+            margin: 20px 0;
+            background: #001100;
+            overflow: auto;
+        }
+        input, button {
+            background: #000;
+            color: #0f0;
+            border: 1px solid #00ff41;
+            padding: 12px;
+            width: 100%;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        button:hover {
+            background: #002200;
+            cursor: pointer;
+        }
+        .glitch {
+            text-shadow: 0 0 5px #00ff41;
+            animation: glitch 1s infinite;
+        }
+        @keyframes glitch {
+            0% { transform: skewX(0); }
+            25% { transform: skewX(3deg); }
+            75% { transform: skewX(-3deg); }
+            100% { transform: skewX(0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <h1 class="glitch">>> SHADOW ARCHIVE</h1>
+        <div id="sat-log">> INITIALIZING SATELLITE LINK...</div>
+        <input type="password" id="pass" placeholder=">> ENTER CRYPTO-KEY">
+        <button onclick="login()">>> EXECUTE ACCESS</button>
+        <div id="result"></div>
+    </div>
+
+    <script>
+        const messages = [
+            "> BYPASSING FIREWALLS...",
+            "> VERIFYING KEY MATERIAL...",
+            "> ACCESSING DARKNET...",
+            "> ESTABLISHING SATELLITE UPLINK..."
+        ];
+        let counter = 0;
+        
+        const log = document.getElementById('sat-log');
+        setInterval(() => {
+            log.innerHTML += messages[counter] + "<br>";
+            log.scrollTop = log.scrollHeight;
+            counter = (counter + 1) % messages.length;
+        }, 1500);
+
+        async function login() {
+            const pass = document.getElementById('pass').value;
+            document.getElementById('result').innerText = "> AUTHENTICATING...";
+            
+            try {
+                const res = await fetch('/login', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({password: pass})
+                });
+                
+                if (res.ok) {
+                    window.location.href = '/vault.html';
+                } else {
+                    document.getElementById('result').innerText = "> ACCESS DENIED. TERMINAL WIPE INITIATED.";
+                }
+            } catch {
+                document.getElementById('result').innerText = "> NETWORK FAILURE. CHECK CONNECTION.";
+            }
+        }
+    </script>
+</body>
+</html>
